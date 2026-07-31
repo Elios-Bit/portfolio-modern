@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------
+   Global reset & CSS variables (palette « café ») 
+   ------------------------------------------------- */
+:root {
+  --color-primary: theme('colors.coffee.600');
+  --color-secondary: theme('colors.gold.500');
+  --color-bg: theme('colors.cream');
+  --color-surface: rgba(255,255,255,.9);
+  --color-text: #2b2b2b;
+  --color-muted: #777;
+}
+
+/* Dark‑mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1e1e1e;
+    --color-surface: rgba(30,30,30,.95);
+    --color-text: #e5e5e5;
+    --color-muted: #bbb;
+  }
+}
+
+/* Global utilities */
+html, body {
+  @apply bg-[var(--color-bg)] text-[var(--color-text)] font-sans;
+  scroll-behavior: smooth;
+}
+/* Boutons – reuse everywhere */
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] text-white px-5 py-2 transition-colors hover:bg-[var(--color-primary)]/90;
+}
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-full bg-[rgba(255,255,255,.15)] text-white px-5 py-2 transition-colors hover:bg-[rgba(255,255,255,.25)];
+}
+
+/* Cartes (cards) */
+.card {
+  @apply bg-[var(--color-surface)] rounded-xl shadow-card transition-shadow hover:shadow-cardHover;
+}
+
+/* Titres */
+.title {
+  @apply font-title text-2xl font-semibold text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-2;
+}
